@@ -136,6 +136,9 @@ def test_indexer_with_merged_fragment_context(cleanup_after):
         "origin": "ingest",
         "created_at": "2023-04-26",
         "updated_at": "2023-04-26",
+        "first_seen": "2023-04-26T10:00:00+00:00",
+        "last_seen": "2023-04-26T10:00:00+00:00",
+        "last_change": "2023-04-26T10:00:00+00:00",
         "collection_id": 7,
     }
     analyze = make_entity(entity_data)
@@ -145,6 +148,9 @@ def test_indexer_with_merged_fragment_context(cleanup_after):
         "origin": "analyze",
         "created_at": "2023-04-27",
         "updated_at": "2023-04-27",
+        "first_seen": "2023-04-27T10:00:00+00:00",
+        "last_seen": "2023-04-27T10:00:00+00:00",
+        "last_change": "2023-04-27T10:00:00+00:00",
         "collection_id": 7,
     }
     # the real aggregation path: fragment merge list-ifies the context
@@ -160,6 +166,9 @@ def test_indexer_with_merged_fragment_context(cleanup_after):
     assert sorted(source["origin"]) == ["analyze", "ingest"]
     assert source["created_at"] == "2023-04-26"  # min
     assert source["updated_at"] == "2023-04-27"  # max
+    assert source["first_seen"] == "2023-04-26T10:00:00+00:00"  # min
+    assert source["last_seen"] == "2023-04-27T10:00:00+00:00"  # max
+    assert source["last_change"] == "2023-04-27T10:00:00+00:00"  # max
 
     # conflicting mutable flags fold conservatively: immutable wins
     conflicted = make_entity(entity_data)
