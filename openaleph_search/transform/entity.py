@@ -395,6 +395,14 @@ def format_entity(dataset: str, entity: EntityLike, **kwargs) -> Action | None:
     updated_at = ensure_list(data.pop(Field.UPDATED_AT, None)) or created_at
     if len(updated_at) > 0:
         data[Field.UPDATED_AT] = max(updated_at)
+    for field, func in (
+        (Field.FIRST_SEEN, min),
+        (Field.LAST_SEEN, max),
+        (Field.LAST_CHANGE, max),
+    ):
+        values = ensure_list(data.pop(field, None))
+        if values:
+            data[field] = func(values)
 
     data[Field.INDEX_BUCKET] = schema_bucket(data["schema"])
     data[Field.INDEX_VERSION] = __version__

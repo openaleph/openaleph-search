@@ -30,6 +30,9 @@ PROXY_INCLUDES = [
     "mutable",
     "created_at",
     "updated_at",
+    "first_seen",
+    "last_seen",
+    "last_change",
 ]
 ENTITY_SOURCE = {"includes": PROXY_INCLUDES}
 
