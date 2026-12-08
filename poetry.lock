@@ -257,21 +257,21 @@ trio = ["trio (>=0.32.0)"]
 
 [[package]]
 name = "anystore"
-version = "1.5.7"
+version = "1.7.0"
 description = "Store and cache things anywhere"
 optional = false
 python-versions = "<3.16,>=3.11"
 groups = ["main", "dev"]
 files = [
-    {file = "anystore-1.5.7-py3-none-any.whl", hash = "sha256:7c05e1494856c1c1594b7567cdd61aec1ef58837246d777632a25cdba6d295aa"},
-    {file = "anystore-1.5.7.tar.gz", hash = "sha256:7354e45cae3c9f165bb70ac33ea6e35a7e89ced38599653a7cc4306759fac079"},
+    {file = "anystore-1.7.0-py3-none-any.whl", hash = "sha256:c18731d42b26d6aaf4f491438c71f46d53f761033ad735fd4344ac50e223b4b4"},
+    {file = "anystore-1.7.0.tar.gz", hash = "sha256:b608977f7a6432565aaf5d078f24a80b2848e5ab518b4821a149c6a477961d0a"},
 ]
 
 [package.dependencies]
 "backports.zstd" = {version = "*", markers = "python_version < \"3.14\""}
 banal = ">=1.1.2,<2.0.0"
-cloudpickle = ">=3.1.0,<4.0.0"
-dateparser = ">=1.4.3,<2.0.0"
+cloudpickle = ">=3.1.3,<4.0.0"
+dateparser = ">=1.5.1,<2.0.0"
 fsspec = [
     {version = ">2023.10,<2027"},
     {version = ">2023.10,<2027", extras = ["http"], optional = true, markers = "extra == \"http\""},
@@ -279,12 +279,12 @@ fsspec = [
 imohash = ">=1.1.0,<2.0.0"
 orjson = ">=3.12.0,<4.0.0"
 pyaml = ">=26.7.0,<27.0.0"
-pydantic = ">=2.14.2,<3.0.0"
-pydantic-settings = ">=2.16.1,<3.0.0"
+pydantic = ">=2.14.4,<3.0.0"
+pydantic-settings = ">=2.16.3,<3.0.0"
 rich = ">=10.0.0,<16.0.0"
-rigour = ">=2.6.1,<3.0.0"
+rigour = ">=2.6.2,<3.0.0"
 structlog = ">=22.0.0"
-typer = ">=0.27.0"
+typer = ">=0.29.3"
 uuid7 = ">=0.1.0,<0.2.0"
 
 [package.extras]
@@ -293,7 +293,8 @@ lz4 = ["lz4 (>=4.4.0,<5.0.0)"]
 putfs = ["putfs (>=0.6.3,<0.7.0)"]
 redis = ["fakeredis (>=2.37.1,<3.0.0)", "redis (>=8.1.0)"]
 s3 = ["s3fs (>2023.10,<2027)"]
-sql = ["sqlalchemy (>=2.1.6,<3.0.0)"]
+sentry = ["sentry-sdk (>=3.0.0,<4.0.0)"]
+sql = ["sqlalchemy (>=2.1.9,<3.0.0)"]
 
 [[package]]
 name = "appnope"
@@ -1145,14 +1146,14 @@ files = [
 
 [[package]]
 name = "cloudpickle"
-version = "3.1.2"
+version = "3.1.3"
 description = "Pickler class to extend the standard pickle.Pickler functionality"
 optional = false
 python-versions = ">=3.8"
 groups = ["main", "dev"]
 files = [
-    {file = "cloudpickle-3.1.2-py3-none-any.whl", hash = "sha256:9acb47f6afd73f60dc1df93bb801b472f05ff42fa6c84167d25cb206be1fbf4a"},
-    {file = "cloudpickle-3.1.2.tar.gz", hash = "sha256:7fda9eb655c9c230dab534f1983763de5835249750e85fbcef43aaa30a9a2414"},
+    {file = "cloudpickle-3.1.3-py3-none-any.whl", hash = "sha256:1654f4f18e416447210a63c5c25a135d65a292156aa5fa519dfa4baf7726dddb"},
+    {file = "cloudpickle-3.1.3.tar.gz", hash = "sha256:cbe9fde14429a5db009ea05ce94e5182cf998c97b96918d50c10f73f9c2f4f33"},
 ]
 
 [[package]]
@@ -1314,14 +1315,14 @@ files = [
 
 [[package]]
 name = "dateparser"
-version = "1.5.0"
+version = "1.5.1"
 description = "Date parsing library designed to parse dates from HTML pages"
 optional = false
 python-versions = ">=3.10"
 groups = ["main", "dev"]
 files = [
-    {file = "dateparser-1.5.0-py3-none-any.whl", hash = "sha256:7c4e088f25458f57db391510035af0878439a6df71d159318dcdb0a7553932e3"},
-    {file = "dateparser-1.5.0.tar.gz", hash = "sha256:08d62f2c00d3a1e806fc59d40c79e7554e31d84d3b8c6145820af051c92e7292"},
+    {file = "dateparser-1.5.1-py3-none-any.whl", hash = "sha256:1d312d2dbc3cddd61fe96d336af733b54bd01d7beb5657a432c7d1c2a144a5c8"},
+    {file = "dateparser-1.5.1.tar.gz", hash = "sha256:1c3d4a568b4f4d615adfc2945b54596adffc14f955c9b435030b5236226a4366"},
 ]
 
 [package.dependencies]
@@ -4673,26 +4674,26 @@ tests = ["pytest"]
 
 [[package]]
 name = "putfs"
-version = "0.6.4"
+version = "0.6.5"
 description = "Efficient HTTP blob storage over local filesystem"
 optional = false
 python-versions = "<3.16,>=3.11"
 groups = ["dev"]
 files = [
-    {file = "putfs-0.6.4-py3-none-any.whl", hash = "sha256:0875544a3656872178b94935972ff8b06446e751e751e177d1963de7980eed72"},
-    {file = "putfs-0.6.4.tar.gz", hash = "sha256:8981c5f24b4fbf9fb7a712f2c57e7311efced5dd03a1b1199acbacbbb742b5d1"},
+    {file = "putfs-0.6.5-py3-none-any.whl", hash = "sha256:fad720ab9b88ed00fb6adb1c40adbb1cbe30e9899ee3bc97ae6cc8921d0b6ebe"},
+    {file = "putfs-0.6.5.tar.gz", hash = "sha256:ca08ed70d3a9b3976da0ed4482259b7999b5d8b5d9391911b405a9621e14d9d0"},
 ]
 
 [package.dependencies]
 anyio = ">=4.15.1,<5.0.0"
-anystore = {version = ">=1.5.7,<2.0.0", extras = ["http"], optional = true, markers = "extra == \"client\""}
+anystore = {version = ">=1.5.8,<2.0.0", extras = ["http"], optional = true, markers = "extra == \"client\""}
 granian = ">=2.8.8,<3.0.0"
 starlette = ">=1.10.0,<2.0.0"
 tqdm = {version = ">=4.70.0,<5.0.0", optional = true, markers = "extra == \"client\""}
 uvloop = ">=0.23.0,<0.24.0"
 
 [package.extras]
-client = ["anystore[http] (>=1.5.7,<2.0.0)", "tqdm (>=4.70.0,<5.0.0)"]
+client = ["anystore[http] (>=1.5.8,<2.0.0)", "tqdm (>=4.70.0,<5.0.0)"]
 
 [[package]]
 name = "pyaml"
@@ -6540,19 +6541,20 @@ test = ["argcomplete (>=3.0.3) ; python_version < \"3.12\"", "argcomplete (>=3.5
 
 [[package]]
 name = "typer"
-version = "0.27.3"
+version = "0.29.3"
 description = "Typer, build great CLIs. Easy to code. Based on Python type hints."
 optional = false
-python-versions = ">=3.10"
+python-versions = ">=3.11"
 groups = ["main", "dev"]
 files = [
-    {file = "typer-0.27.3-py3-none-any.whl", hash = "sha256:e50022f28b82a86313e54501317a1db64bf8f8d036ff8cfe5ca7e47675454aff"},
-    {file = "typer-0.27.3.tar.gz", hash = "sha256:d0396f770a560ab1b0a8504e13b5f254b728cedb05c61cf0359e944e50ce8901"},
+    {file = "typer-0.29.3-py3-none-any.whl", hash = "sha256:1fd37275046faecc86caa2e0e313978c10db71533fc0fe1a48f4e03a60efc23c"},
+    {file = "typer-0.29.3.tar.gz", hash = "sha256:8189a53bb9684dc551e0b61e71904b323214884f2eb14bfe71aa859ae980d10a"},
 ]
 
 [package.dependencies]
 annotated-doc = ">=0.0.2"
 colorama = {version = "*", markers = "platform_system == \"Windows\""}
+pydantic = ">=2.5.3"
 rich = ">=13.8.0"
 shellingham = ">=1.3.0"
 
@@ -7131,4 +7133,4 @@ files = [
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.12,<3.15"
-content-hash = "646b86f8bf7f3af8b1098532bac5c8462b44c329bb827259d8c419e05451356a"
+content-hash = "8f49a5b18d4d68d8caf5315df72a79cd56679714fd02f38159aa573575f56782"
