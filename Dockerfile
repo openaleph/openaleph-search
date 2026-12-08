@@ -1,4 +1,4 @@
-FROM elasticsearch:9.5.5 AS base
+FROM elasticsearch:9.5.7 AS base
 
 RUN bin/elasticsearch-plugin install --batch analysis-icu
 
