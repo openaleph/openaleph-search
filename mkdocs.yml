@@ -22,6 +22,7 @@ nav:
     - Python API:
       - Search: reference/api/search.md
       - Indexing: reference/api/indexing.md
+  - Changelog: changelog.md
 theme:
   name: material
   logo: https://darcdn.et/openaleph/Logo/RGB/Open-Aleph-Logo-RGB-Square-Neg.svg
