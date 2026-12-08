@@ -22,6 +22,9 @@ test:
 build:
 	poetry run build
 
+bump:
+	poetry run cz bump
+
 clean:
 	rm -fr build/
 	rm -fr dist/
@@ -35,7 +38,7 @@ clean:
 
 documentation:
 	zensical build
-	putfs sync --delete ./site putfs://static.darc.zone/darc.li/docs/openaleph-search
+	putfs sync --delete ./site putfs://static.darc.host/darc.li/docs/openaleph-search
 
 SYNONYMS_URL=https://raw.githubusercontent.com/opensanctions/rigour/refs/heads/main/rust/data/names/person_names.txt
 SYNONYMS_FILE=contrib/person_name_synonyms.txt
