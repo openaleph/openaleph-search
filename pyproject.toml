@@ -20,7 +20,7 @@ classifiers = [
 ]
 requires-python = ">=3.12,<3.15"
 dependencies = [
-    "ftmq (>=5.3.2,<6.0.0)",
+    "ftmq (>=5.5.0,<6.0.0)",
     "followthemoney (>=4.11.3,<5.0.0)",
     "rigour (>=2.6.3,<3.0.0)",
     "elasticsearch (>=9,<10)",
