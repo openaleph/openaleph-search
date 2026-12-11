@@ -11,9 +11,8 @@ from typing import Any, Callable, Iterable, NamedTuple
 from anystore.decorators import error_handler
 from anystore.io import logged_items
 from anystore.logging import get_logger
-from elasticsearch import ApiError, AsyncElasticsearch
+from elasticsearch import ApiError, AsyncElasticsearch, ConnectionTimeout
 from elasticsearch import ConnectionError as ESConnectionError
-from elasticsearch import ConnectionTimeout
 from elasticsearch.helpers import BulkIndexError, async_streaming_bulk
 
 from openaleph_search.core import get_async_ingest_es, get_es, get_ingest_es
