@@ -16,6 +16,7 @@ from elasticsearch import ConnectionError as ESConnectionError
 from elasticsearch.helpers import BulkIndexError, async_streaming_bulk
 
 from openaleph_search.core import get_async_ingest_es, get_es, get_ingest_es
+from openaleph_search.index.indexes import outgrown_indexes
 from openaleph_search.index.util import MAX_REQUEST_TIMEOUT, refresh_sync
 from openaleph_search.settings import Settings
 from openaleph_search.transform.entity import format_batch, iter_batches
@@ -240,10 +241,10 @@ async def _bulk(
             ):
                 action = actions[done]
                 done += 1
-                if ok:
-                    indexed += 1
-                    continue
                 op_type, info = next(iter(item.items()))
+                if ok:
+                    indexed += op_type != "delete"
+                    continue
                 status = info.get("status")
                 if status in RETRY_STATUS:
                     retry.append(action)
@@ -313,6 +314,19 @@ async def _bulk(
     return indexed, failed
 
 
+def replace_outgrown(actions: list[Action]) -> list[Action]:
+    """Follow each entity with a delete from the indexes it has outgrown, so
+    that it is not found a second time under its former schema."""
+    replaced: list[Action] = []
+    for action in actions:
+        replaced.append(action)
+        for index in outgrown_indexes(action["_source"]["schema"]):
+            replaced.append(
+                {"_op_type": "delete", "_index": index, "_id": action["_id"]}
+            )
+    return replaced
+
+
 class Indexer:
     """Transform entities and bulk-index them from a single process: the
     transform runs inline while the bulk requests are in flight.
@@ -369,7 +383,7 @@ class Indexer:
             entities, "Indexing", 10_000, item_name="entity", logger=log
         )
         batches = (
-            format_batch(self.dataset, batch, **self.context)
+            replace_outgrown(format_batch(self.dataset, batch, **self.context))
             for batch in iter_batches(entities, self.chunk_size, self.batch_bytes)
         )
         return self._run(batches)
