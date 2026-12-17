@@ -58,6 +58,17 @@ def schema_index(schema: SchemaType, version: str):
     return bucket_index(schema_bucket(schema), version)
 
 
+@cache
+def outgrown_indexes(schema: SchemaType) -> tuple[str, ...]:
+    """Write indexes where an entity of this schema may have been indexed
+    before its type was known: those of its less specific schemata. A file is a
+    `Document` until it is processed, and only then becomes `Pages`."""
+    schema = ensure_schema(schema)
+    current = entities_write_index(schema)
+    indexes = {entities_write_index(s) for s in schema.schemata if not s.abstract}
+    return tuple(sorted(indexes - {current}))
+
+
 def schema_scope(
     schema: SchemaType | list[SchemaType] | None = None, expand: bool | None = True
 ):

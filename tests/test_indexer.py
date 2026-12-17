@@ -19,6 +19,7 @@ from openaleph_search.index.admin import clear_index
 from openaleph_search.index.configure import rewrite_mapping_safe
 from openaleph_search.index.entities import (
     EntityVersion,
+    get_entity,
     get_entity_version,
     index_bulk,
     index_proxy,
@@ -573,6 +574,38 @@ def test_indexer_returns_stats(entities, cleanup_after):
     assert stats.indexed == 21
     assert stats.failed == 0
     assert stats.took.total_seconds() >= 0
+
+
+def test_index_bulk_replaces_outgrown_schema(cleanup_after):
+    """A file is indexed as `Document` until it is processed. Once it is
+    `Pages`, kept in another index, its former record must be gone."""
+    clear_index()
+
+    def make(schema, id, **properties):
+        return make_entity({"id": id, "schema": schema, "properties": properties})
+
+    def schemata():
+        return sorted((e["id"], e["schema"]) for e in iter_entities())
+
+    files = [make("Document", i, parent=["mail2"]) for i in ("a", "b", "c")]
+    index_bulk("test_dataset", files, sync=True)
+    assert schemata() == [("a", "Document"), ("b", "Document"), ("c", "Document")]
+
+    processed = [
+        make("Pages", "a", parent=["mail1", "mail2"], indexText=["hello"]),
+        make("PlainText", "b", bodyText=["hello"]),
+        make("Pages", "d", indexText=["never indexed before"]),
+    ]
+    stats = index_bulk("test_dataset", processed, sync=True)
+    # what is cleaned up counts neither as indexed nor as failed
+    assert (stats.indexed, stats.failed) == (3, 0)
+    assert schemata() == [
+        ("a", "Pages"),
+        ("b", "PlainText"),
+        ("c", "Document"),
+        ("d", "Pages"),
+    ]
+    assert get_entity("a")["schema"] == "Pages"
 
 
 def test_index_proxy_returns_stats(cleanup_after):

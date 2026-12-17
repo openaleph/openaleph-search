@@ -1,5 +1,5 @@
 from functools import cache
-from typing import Any, Generator, Iterable, Mapping, TypeAlias, TypedDict
+from typing import Any, Generator, Iterable, Mapping, NotRequired, TypeAlias, TypedDict
 
 from followthemoney import EntityProxy, Schema, model
 from followthemoney.dataset.util import dataset_name_check
@@ -10,11 +10,12 @@ SchemaType: TypeAlias = Schema | str
 
 class Action(TypedDict):
     """A single Elasticsearch bulk action, as produced by
-    `transform.entity.format_entity`."""
+    `transform.entity.format_entity`. A delete has no `_source`."""
 
+    _op_type: NotRequired[str]
     _id: str
     _index: str
-    _source: dict[str, Any]
+    _source: NotRequired[dict[str, Any]]
 
 
 Actions: TypeAlias = Generator[Action, None, None] | Iterable[Action]
