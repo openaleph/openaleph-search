@@ -57,7 +57,7 @@ mkdocstrings-python = "^2.0.11"
 jupyterlab = "^4.6.7"
 griffe = "<3"
 zensical = "^0.1.6"
-putfs = {extras = ["client"], version = "^0.6.6"}
+putfs = {extras = ["client"], version = "^0.6.7"}
 
 [tool.commitizen]
 name = "cz_conventional_commits"
